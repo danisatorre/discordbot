@@ -11,7 +11,7 @@ export default {
     ctx.stopTimers = startActivity(ctx);
     const guild = client.guilds.cache.get(ctx.config.guildId);
     if (!guild) {
-      logger.warn('El bot no está en el servidor de GUILD_ID. Invítalo con el enlace del README.');
+      logger.warn('El bot no está en el servidor de GUILD_ID. Invítalo con el enlace del README y reinícialo.');
       return;
     }
     // Con todos los miembros en memoria se sabe cuándo entró quien se vaya
