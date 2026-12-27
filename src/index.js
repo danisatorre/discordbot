@@ -1,9 +1,12 @@
 import { Client, Events, GatewayIntentBits, Options, Partials } from 'discord.js';
-import { ConfigError, DB_FILE, EXIT_CONFIG, SHUTDOWN_TIMEOUT, loadConfig } from './config.js';
+import { ConfigError, DB_FILE, EXIT_CONFIG, PRICES_CACHE, PRICES_SEED, SHUTDOWN_TIMEOUT, loadConfig } from './config.js';
 import { loadCommands, registerEvents } from './loader.js';
 import { createSettings } from './services/ajustes.js';
+import { createAlerts } from './services/alertas.js';
 import { openDatabase } from './services/db.js';
 import { createLevels } from './services/niveles.js';
+import { createPrices } from './services/precios.js';
+import { createSkins } from './services/skins.js';
 import { createVoice } from './services/voz.js';
 import { logger } from './utils/logger.js';
 
@@ -12,6 +15,7 @@ const ctx = { stopping: false };
 // Cada paso va por separado: si uno falla, los demás se hacen igualmente.
 const shutdownSteps = [
   ['detener los temporizadores', () => ctx.stopTimers?.()],
+  ['detener los precios', () => ctx.prices?.stop()],
   ['guardar la XP', () => ctx.levels?.flush()],
   ['salir de la llamada', () => ctx.voice?.leave()],
   ['cerrar la base de datos', () => ctx.db?.close()],
@@ -49,6 +53,9 @@ async function main() {
   ctx.db = openDatabase(DB_FILE);
   ctx.settings = createSettings({ db: ctx.db, guildId });
   ctx.levels = createLevels({ db: ctx.db, guildId });
+  ctx.prices = createPrices({ seedFile: PRICES_SEED, cacheFile: PRICES_CACHE, logger });
+  ctx.skins = createSkins({ db: ctx.db, guildId, prices: ctx.prices });
+  ctx.alerts = createAlerts({ db: ctx.db, guildId, prices: ctx.prices, logger });
   ctx.client = new Client({
     intents: [
       GatewayIntentBits.Guilds,

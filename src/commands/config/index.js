@@ -8,6 +8,7 @@ const subcommands = new Map([
   ['bienvenida', bienvenida.execute],
   ['salida', bienvenida.execute],
   ['niveles', avisos.execute],
+  ['alertas', avisos.execute],
   ['rol-nivel', rolNivel.execute],
 ]);
 
@@ -19,6 +20,7 @@ const data = new SlashCommandBuilder()
   .addSubcommand(bienvenida.define('bienvenida', 'Panel que se envía cuando entra alguien'))
   .addSubcommand(bienvenida.define('salida', 'Panel que se envía cuando se va alguien'))
   .addSubcommand(avisos.define('niveles', 'Canal donde se anuncian las subidas de nivel'))
+  .addSubcommand(avisos.define('alertas', 'Canal donde se publican las alertas de precio de las skins'))
   .addSubcommand(rolNivel.define());
 
 export default {

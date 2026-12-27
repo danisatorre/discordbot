@@ -27,3 +27,28 @@ export function formatDuration(ms) {
   }
   return parts.join(' y ') || 'menos de un minuto';
 }
+
+const euroFmt = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+const pctFmt = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+
+export const formatEuros = (cents) => euroFmt.format(cents / 100);
+export const formatPercent = (pct) => (pct === null ? '—' : `${pctFmt.format(pct)} %`);
+
+// «🟢 +4,00 € (+20,0 %)»
+export function formatGain(cents, pct) {
+  const icon = cents > 0 ? '🟢' : cents < 0 ? '🔴' : '⚪';
+  return `${icon} ${cents > 0 ? '+' : ''}${formatEuros(cents)} (${formatPercent(pct)})`;
+}
+
+// Fecha de hoy en Madrid, como AAAA-MM-DD
+export const today = (now = new Date()) => now.toLocaleDateString('sv-SE', { timeZone: ZONE });
+export const formatIsoDate = (iso) => iso.split('-').reverse().join('/');
+
+// «5/3/2026» → «2026-03-05», o null si no existe
+export function parseDate(text) {
+  const match = text.trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
+  if (!match) return null;
+  const iso = `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+  const date = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso ? null : iso;
+}

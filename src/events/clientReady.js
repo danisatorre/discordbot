@@ -1,5 +1,6 @@
 import { Events } from 'discord.js';
 import { startActivity } from '../services/actividad.js';
+import { checkAlerts } from '../services/avisos-precio.js';
 import { logger } from '../utils/logger.js';
 
 export default {
@@ -20,5 +21,8 @@ export default {
     } catch (err) {
       logger.warn('No se pudo cargar la lista de miembros', err);
     }
+    // Las que quedaran pendientes al apagar, y después tras cada descarga
+    await checkAlerts(ctx);
+    if (!ctx.stopping) ctx.prices.start(() => checkAlerts(ctx));
   },
 };

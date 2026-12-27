@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA_DIR = path.join(ROOT, 'data');
 export const DB_FILE = path.join(DATA_DIR, 'bot.db');
+export const PRICES_CACHE = path.join(DATA_DIR, 'prices-cache.json');
+export const PRICES_SEED = path.join(DATA_DIR, 'prices-seed.json');
 
 // Nombre del comando que mete al bot en la llamada. Si lo cambias, ejecuta
 // después: npm run deploy-commands
