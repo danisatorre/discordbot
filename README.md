@@ -8,7 +8,7 @@ Funciona con Node.js 22.12 o superior y guarda los datos en SQLite. No abre ning
 | `/config bienvenida`, `/config salida` | Canal, mensaje, activación y prueba de cada panel |
 | `/config niveles`, `/config alertas` | Canal de las subidas de nivel y de las alertas de precio |
 | `/config rol-nivel` | Rol que se da al llegar a un nivel |
-| `/fulanito`, `/salir` | Entra en tu canal de voz, o sale de él |
+| `/sumajestad`, `/salir` | Entra en tu canal de voz, o sale de él |
 | `/skin añadir`, `lista`, `precio`, `vender`, `eliminar`, `resumen`, `ranking` | Tu colección de skins |
 | `/skin alerta crear`, `ver`, `borrar` | Avisos de precio |
 | `/nivel`, `/ranking` | Nivel de un miembro y clasificación |
@@ -48,8 +48,8 @@ No lo tengas encendido a la vez en Windows y en la Raspberry con el mismo token:
 Lista de comprobación:
 
 - [ ] `/config bienvenida canal:#general prueba:True` y lo mismo con `salida`.
-- [ ] `/fulanito` desde un canal de voz, y también sin estar en ninguno.
-- [ ] Cambiarte de canal y repetir `/fulanito`. Salir y comprobar que se va a los 5 minutos.
+- [ ] `/sumajestad` desde un canal de voz, y también sin estar en ninguno.
+- [ ] Cambiarte de canal y repetir `/sumajestad`. Salir y comprobar que se va a los 5 minutos.
 - [ ] `/skin añadir`, eligiendo una sugerencia, y después `/skin lista` y `/skin resumen`.
 - [ ] Escribir un mensaje y mirar `/nivel`.
 
@@ -88,9 +88,9 @@ npm run deploy-commands    # solo si han cambiado los comandos
 npm run pm2:restart
 ```
 
-Los cambios en la base de datos se aplican solos al arrancar. Tras un reinicio, el bot no vuelve a la llamada: usa `/fulanito` otra vez.
+Los cambios en la base de datos se aplican solos al arrancar. Tras un reinicio, el bot no vuelve a la llamada: usa `/sumajestad` otra vez.
 
-Para cambiar el nombre de `/fulanito`, edita `JOIN_COMMAND` en `src/config.js`, ejecuta `npm run deploy-commands` y reinicia.
+Para cambiar el nombre de `/sumajestad`, edita `JOIN_COMMAND` en `src/config.js`, ejecuta `npm run deploy-commands` y reinicia.
 
 ## 5. Copia de seguridad
 

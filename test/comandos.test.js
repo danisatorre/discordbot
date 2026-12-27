@@ -135,7 +135,7 @@ test('niveles, voz y errores inesperados responden sin romper nada', async () =>
   ctx.levels.add('ana', 120);
   assert.match(text(await run(ctx, 'command', { commandName: 'nivel' })), /Nivel 1/);
   assert.match(text(await run(ctx, 'command', { commandName: 'ranking' })), /120 XP/);
-  assert.match(text(await run(ctx, 'command', { commandName: 'fulanito' })), /Entra primero/);
+  assert.match(text(await run(ctx, 'command', { commandName: 'sumajestad' })), /Entra primero/);
   assert.match(text(await run(ctx, 'command', { commandName: 'salir' })), /No estoy/);
   ctx.commands.set('roto', { execute() { throw new Error('fallo de prueba'); } });
   const original = console.error;

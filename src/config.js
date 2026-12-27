@@ -9,7 +9,7 @@ export const PRICES_SEED = path.join(DATA_DIR, 'prices-seed.json');
 
 // Nombre del comando que mete al bot en la llamada. Si lo cambias, ejecuta
 // después: npm run deploy-commands
-export const JOIN_COMMAND = 'fulanito';
+export const JOIN_COMMAND = 'sumajestad';
 
 export const EMPTY_CALL_TIMEOUT = 5 * 60_000;
 export const TICK_INTERVAL = 60_000; // XP de voz y volcado a SQLite
