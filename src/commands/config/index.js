@@ -1,10 +1,14 @@
 import { InteractionContextType, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
 import { UserError } from '../../utils/user-error.js';
+import * as avisos from './avisos.js';
 import * as bienvenida from './bienvenida.js';
+import * as rolNivel from './rol-nivel.js';
 
 const subcommands = new Map([
   ['bienvenida', bienvenida.execute],
   ['salida', bienvenida.execute],
+  ['niveles', avisos.execute],
+  ['rol-nivel', rolNivel.execute],
 ]);
 
 const data = new SlashCommandBuilder()
@@ -13,7 +17,9 @@ const data = new SlashCommandBuilder()
   .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
   .setContexts(InteractionContextType.Guild)
   .addSubcommand(bienvenida.define('bienvenida', 'Panel que se envía cuando entra alguien'))
-  .addSubcommand(bienvenida.define('salida', 'Panel que se envía cuando se va alguien'));
+  .addSubcommand(bienvenida.define('salida', 'Panel que se envía cuando se va alguien'))
+  .addSubcommand(avisos.define('niveles', 'Canal donde se anuncian las subidas de nivel'))
+  .addSubcommand(rolNivel.define());
 
 export default {
   data,

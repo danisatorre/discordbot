@@ -3,6 +3,7 @@ import { ConfigError, DB_FILE, EXIT_CONFIG, SHUTDOWN_TIMEOUT, loadConfig } from 
 import { loadCommands, registerEvents } from './loader.js';
 import { createSettings } from './services/ajustes.js';
 import { openDatabase } from './services/db.js';
+import { createLevels } from './services/niveles.js';
 import { createVoice } from './services/voz.js';
 import { logger } from './utils/logger.js';
 
@@ -10,6 +11,8 @@ const ctx = { stopping: false };
 
 // Cada paso va por separado: si uno falla, los demás se hacen igualmente.
 const shutdownSteps = [
+  ['detener los temporizadores', () => ctx.stopTimers?.()],
+  ['guardar la XP', () => ctx.levels?.flush()],
   ['salir de la llamada', () => ctx.voice?.leave()],
   ['cerrar la base de datos', () => ctx.db?.close()],
   ['desconectar el cliente', () => ctx.client?.destroy()],
@@ -45,6 +48,7 @@ async function main() {
   Object.assign(ctx, await loadCommands());
   ctx.db = openDatabase(DB_FILE);
   ctx.settings = createSettings({ db: ctx.db, guildId });
+  ctx.levels = createLevels({ db: ctx.db, guildId });
   ctx.client = new Client({
     intents: [
       GatewayIntentBits.Guilds,
