@@ -3,12 +3,14 @@ import { ConfigError, DB_FILE, EXIT_CONFIG, SHUTDOWN_TIMEOUT, loadConfig } from 
 import { loadCommands, registerEvents } from './loader.js';
 import { createSettings } from './services/ajustes.js';
 import { openDatabase } from './services/db.js';
+import { createVoice } from './services/voz.js';
 import { logger } from './utils/logger.js';
 
 const ctx = { stopping: false };
 
 // Cada paso va por separado: si uno falla, los demás se hacen igualmente.
 const shutdownSteps = [
+  ['salir de la llamada', () => ctx.voice?.leave()],
   ['cerrar la base de datos', () => ctx.db?.close()],
   ['desconectar el cliente', () => ctx.client?.destroy()],
 ];
@@ -54,6 +56,7 @@ async function main() {
     makeCache: Options.cacheWithLimits({ ...Options.DefaultMakeCacheSettings, MessageManager: 0 }), // el bot no relee mensajes
     allowedMentions: { parse: [] }, // nadie recibe avisos salvo que se indique en el mensaje
   });
+  ctx.voice = createVoice({ logger, getGuild: () => ctx.client.guilds.cache.get(guildId) });
   ctx.client.on(Events.Error, (err) => logger.error('Error del cliente de Discord', err));
   await registerEvents(ctx);
   await ctx.client.login(ctx.config.token);
