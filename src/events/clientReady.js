@@ -9,6 +9,14 @@ export default {
     const guild = client.guilds.cache.get(ctx.config.guildId);
     if (!guild) {
       logger.warn('El bot no está en el servidor de GUILD_ID. Invítalo con el enlace del README.');
+      return;
+    }
+    // Con todos los miembros en memoria se sabe cuándo entró quien se vaya
+    try {
+      await guild.members.fetch();
+      ctx.membersLoaded = true;
+    } catch (err) {
+      logger.warn('No se pudo cargar la lista de miembros', err);
     }
   },
 };
