@@ -12,6 +12,7 @@ Funciona con Node.js 22.12 o superior y guarda los datos en SQLite. No abre ning
 | `/skin añadir`, `lista`, `precio`, `vender`, `eliminar`, `resumen`, `ranking` | Tu colección de skins |
 | `/skin alerta crear`, `ver`, `borrar` | Avisos de precio |
 | `/nivel`, `/ranking` | Nivel de un miembro y clasificación |
+| `/ayuda` | Explica todos los comandos; solo la ve quien la pide |
 
 `/config` sin opciones enseña el estado actual. Hasta que elijas un canal, ese tipo de panel no se envía.
 

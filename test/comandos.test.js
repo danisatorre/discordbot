@@ -148,3 +148,21 @@ test('niveles, voz y errores inesperados responden sin romper nada', async () =>
     console.error = original;
   }
 });
+
+test('la ayuda explica todos los comandos y cabe en un mensaje', async () => {
+  const ctx = await setup();
+  const { embeds } = await run(ctx, 'command', { commandName: 'ayuda', admin: true });
+  const titles = embeds.flatMap((e) => e.fields.map((f) => f.name)).join('\n');
+  for (const { data } of ctx.commands.values()) {
+    const { name, options = [] } = data.toJSON();
+    const subs = options.filter((o) => o.type <= 2);
+    const paths = subs.flatMap((s) => (s.type === 2 ? s.options.map((o) => `/${name} ${s.name} ${o.name}`) : `/${name} ${s.name}`));
+    for (const command of paths.length ? paths : [`/${name}`]) {
+      if (name !== 'ayuda') assert.ok(titles.includes(command), `falta ${command}`);
+    }
+  }
+  const size = embeds.reduce((n, e) => n + e.title.length + e.description.length + e.fields.reduce((m, f) => m + f.name.length + f.value.length, 0), 0);
+  assert.ok(size <= 6000, `ocupa ${size} caracteres`); // límite de Discord por mensaje
+  const normal = await run(ctx, 'command', { commandName: 'ayuda' });
+  assert.ok(!text(normal).includes('/config'));
+});
